@@ -32,3 +32,14 @@ jobs:
         with:
           name: daily-summary
           path: daily_summary.txt
+      - name: Run Pulse bot
+        run: python bot.py
+
+      # Add this step to push the file back into your repository code
+      - name: Commit and Push changes
+        run: |
+          git config --global user.name "actytheres"
+          git config --global user.email "actytheres@gmail.com"
+          git add daily_summary.txt
+          git commit -m "Automated daily update" || exit 0
+          git push
